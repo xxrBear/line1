@@ -1,0 +1,68 @@
+{% extends "admin/admin.html" %}
+
+{% block title %}仪表盘{% endblock %}
+
+{% block content %}
+
+<header>
+    <h2>仪表盘</h2>
+    <p>欢迎使用管理后台。</p>
+</header>
+
+<section aria-labelledby="statistics-title">
+
+    <h3 id="statistics-title">数据统计</h3>
+
+    <article>
+        <h4>用户总数</h4>
+        <p>{{ total_users }}</p>
+    </article>
+
+    <article>
+        <h4>今日访问量</h4>
+        <p>{{ today_visits }}</p>
+    </article>
+
+    <article>
+        <h4>活跃用户</h4>
+        <p>{{ active_users }}</p>
+    </article>
+
+</section>
+
+<section aria-labelledby="activity-title">
+
+    <h3 id="activity-title">最近活动</h3>
+
+    <table>
+        <caption>最近的系统操作记录</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">操作人</th>
+                <th scope="col">操作内容</th>
+                <th scope="col">操作时间</th>
+                <th scope="col">状态</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for activity in activities %}
+            <tr>
+                <td>{{ activity.username }}</td>
+                <td>{{ activity.description }}</td>
+                <td>{{ activity.created_at }}</td>
+                <td>{{ activity.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">暂无活动记录</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}

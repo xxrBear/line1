@@ -1,7 +1,50 @@
-{% extends "base/base.html" %}
+{% load static %}
 
-{% block content %}
+<!DOCTYPE html>
+<html lang="zh-CN">
 
-<a href="{% url 'write_article' %}">写文章</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="管理后台">
 
-{% endblock %}
+    <title>{% block title %}管理后台{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin/variables.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/base.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/layout.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/components.css' %}">
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- 侧边导航 -->
+        {% include "admin/sidebar.html" %}
+
+        <!-- 主体区域 -->
+        <div id="main">
+
+            <!-- 顶部导航 -->
+            {% include "admin/header.html" %}
+
+            <!-- 页面内容 -->
+            <main id="content">
+                {% block content %}
+                {% endblock %}
+            </main>
+
+            <!-- 页脚 -->
+            <footer>
+                <p>Copyright © 2026 Admin Dashboard</p>
+            </footer>
+
+        </div>
+
+    </div>
+</body>
+
+</html>
