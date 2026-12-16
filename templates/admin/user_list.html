@@ -1,0 +1,28 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="管理后台">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <title>用户管理</title>
+</head>
+
+<body>
+    <ul>
+        {% for user in users %}
+        <li>
+            {{ forloop.counter }}
+            用户名：{{ user.username }}
+        </li>
+        {% empty %}
+        <li>暂无用户</li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>
