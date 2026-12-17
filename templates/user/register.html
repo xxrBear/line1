@@ -1,25 +1,40 @@
-{% extends "base/base.html" %}
-
-
-{% block content %}
+{% extends "base/base.html" %} {% block content %}
 
 <form action="/register/" method="post">
-    {% csrf_token %}
+  {% csrf_token %}
 
-    <div class="container">
-        <h1>注册</h1>
+  <div class="container">
+    <h1>注册</h1>
 
-        <label for="username"><b>用户名</b></label>
-        <input type="text" placeholder="请输入用户名" name="username" id="username" required>
+    <label for="username"><b>用户名</b></label>
+    <input
+      type="text"
+      placeholder="请输入用户名"
+      name="username"
+      id="username"
+      required
+    />
 
-        <label for="psw"><b>密码</b></label>
-        <input type="password" placeholder="请输入密码" name="password" id="psw" required>
+    <label for="psw"><b>密码</b></label>
+    <input
+      type="password"
+      placeholder="请输入密码"
+      name="password"
+      id="psw"
+      required
+    />
 
-        <label for="psw-confirm"><b>确认密码</b></label>
-        <input type="password" placeholder="请输入密码" name="password_confirm" id="psw-confirm" required>
+    <label for="psw-confirm"><b>确认密码</b></label>
+    <input
+      type="password"
+      placeholder="请输入密码"
+      name="password_confirm"
+      id="psw-confirm"
+      required
+    />
 
-        <button type="submit">注册</button>
-    </div>
+    <button type="submit">注册</button>
+  </div>
 </form>
 
 {% endblock %}

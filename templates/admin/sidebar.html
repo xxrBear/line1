@@ -1,26 +1,24 @@
 <aside id="sidebar">
+  <header>
+    <h1>Line1 后台</h1>
+  </header>
 
-    <header>
-        <h1>Line1 后台</h1>
-    </header>
+  <nav aria-label="主导航">
+    <section>
+      <h2>业务管理</h2>
+      <ul>
+        <li><a href="{% url 'admin-user-list' %}">用户管理</a></li>
+        <li><a href="#">角色管理</a></li>
+        <li><a href="#">权限管理</a></li>
+      </ul>
+    </section>
 
-    <nav aria-label="主导航">
-        <section>
-            <h2>业务管理</h2>
-            <ul>
-                <li><a href="{% url 'admin-user-list' %}">用户管理</a></li>
-                <li><a href="#">角色管理</a></li>
-                <li><a href="#">权限管理</a></li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>系统管理</h2>
-            <ul>
-                <li><a href="#">操作日志</a></li>
-                <li><a href="#">系统配置</a></li>
-            </ul>
-        </section>
-    </nav>
-
+    <section>
+      <h2>系统管理</h2>
+      <ul>
+        <li><a href="#">操作日志</a></li>
+        <li><a href="#">系统配置</a></li>
+      </ul>
+    </section>
+  </nav>
 </aside>

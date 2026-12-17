@@ -1,45 +1,33 @@
 {% load static %}
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="管理后台" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="管理后台">
+    <title>{% block title %}管理后台{% endblock %}</title>
+  </head>
 
-    <title>
-        {% block title %}管理后台{% endblock %}
-    </title>
-
-</head>
-
-<body>
+  <body>
     <div id="app">
+      <!-- 侧边导航 -->
+      {% include "admin/sidebar.html" %}
 
-        <!-- 侧边导航 -->
-        {% include "admin/sidebar.html" %}
+      <!-- 主体区域 -->
+      <div id="main">
+        <!-- 顶部导航 -->
+        {% include "admin/header.html" %}
 
-        <!-- 主体区域 -->
-        <div id="main">
+        <!-- 页面内容 -->
+        <main id="content">{% block content %} {% endblock %}</main>
 
-            <!-- 顶部导航 -->
-            {% include "admin/header.html" %}
-
-            <!-- 页面内容 -->
-            <main id="content">
-                {% block content %}
-                {% endblock %}
-            </main>
-
-            <!-- 页脚 -->
-            <footer>
-                <p>Copyright © 2026 Admin Dashboard</p>
-            </footer>
-
-        </div>
-
+        <!-- 页脚 -->
+        <footer>
+          <p>Copyright © 2026 Admin Dashboard</p>
+        </footer>
+      </div>
     </div>
-</body>
-
+  </body>
 </html>
