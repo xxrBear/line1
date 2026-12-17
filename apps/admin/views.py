@@ -6,7 +6,7 @@ from apps.user.models import User
 
 class UserListView(View):
     def get(self, request):
-        users = User.objects.filter(is_active=True).values("username")
+        users = User.objects.filter(is_active=True).values("id", "username")
         return render(request, 'admin/user_list.html', context={'users': users})
 
 
